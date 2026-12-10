@@ -1,0 +1,37 @@
+
+name: Nova tests
+
+run-name: ${{ fromJSON(inputs.nova).name }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      nova:
+        description: Set by Nova
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    env:
+      NOVA: ${{ inputs.nova }}
+      NOVA_SHARD: 0
+
+    steps:
+      - run: echo "::add-mask::$(jq -r '.handoff // empty' <<< "$NOVA")"
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install pytest ./pytest-nova
+
+      - run: pytest tests
+
