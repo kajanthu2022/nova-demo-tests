@@ -1,7 +1,6 @@
 
 name: Nova tests
-
-run-name: ${{ fromJSON(inputs.nova).name }}
+run-name: ${{ fromJSON(inputs.nova).name }}   # keep this line: Nova finds its run by this name
 
 on:
   workflow_dispatch:
@@ -17,21 +16,19 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-
-    env:
-      NOVA: ${{ inputs.nova }}
-      NOVA_SHARD: 0
-
     steps:
-      - run: echo "::add-mask::$(jq -r '.handoff // empty' <<< "$NOVA")"
+      # Hide the one-time handoff code before any step prints it. It is read from the
+      # event file, so this step has no environment for GitHub to show in the log.
+      - run: echo "::add-mask::$(jq -r '.inputs.nova | fromjson | .handoff // empty' "$GITHUB_EVENT_PATH")"
 
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
       - run: pip install pytest ./pytest-nova
 
       - run: pytest tests
-
+        env:
+          NOVA: ${{ inputs.nova }}
+          NOVA_SHARD: "0"
