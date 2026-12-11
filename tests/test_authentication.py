@@ -17,7 +17,7 @@ def credentials():
     return user, password
 
 
-@nova.case("PROJ-T001")          # [Nova] placeholder: the real case code; the case needs these 4 steps in this order
+@nova.case("SMT-T029")          # [Nova] placeholder: the real case code; the case needs these 4 steps in this order
 def test_valid_user_sees_product_catalogue(page: Page, request, credentials):
     user, password = credentials
 
