@@ -1,0 +1,2 @@
+[pytest11]
+nova = nova_pytest.plugin

@@ -1,0 +1,6 @@
+Metadata-Version: 2.4
+Name: pytest-nova
+Version: 1.1.1
+Summary: Run pytest tests from Nova Quality and report steps and results live
+Requires-Python: >=3.9
+Requires-Dist: pytest>=7
